@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: raw
+---
+{"ok":false,"project":"mazo.yaml","packs":[],"issues":[{"severity":"error","code":"yaml-syntax","file":"mazo.yaml","message":"mazo.yaml:2:9: unclosed bracket '['"}]}

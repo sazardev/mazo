@@ -1,0 +1,9 @@
+---
+source: tests/cli_f0.rs
+expression: stderr(&out)
+---
+error[command-conflict]: command `lint` is defined by both pack `rust` and pack `typescript` (mazo.yaml: commands.lint)
+  help: add overrides.commands.lint or rename one of the commands
+error[command-conflict]: command `test` is defined by both pack `rust` and pack `typescript` (mazo.yaml: commands.test)
+  help: add overrides.commands.test or rename one of the commands
+2 errors, 0 warnings (mazo.yaml)

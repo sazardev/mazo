@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+ok: próyecto con espacios/mazo.yaml (2 packs, 10 commands, 5 topics)

@@ -1,0 +1,7 @@
+---
+source: tests/cli_f0.rs
+expression: "stderr(&mazo(dir.path(), &[\"validate\"]))"
+---
+error[project-not-found]: no mazo.yaml found in the current directory or any parent directory
+  help: run 'mazo init --stacks <ids>' or pass --file <path>
+1 error, 0 warnings (mazo.yaml)

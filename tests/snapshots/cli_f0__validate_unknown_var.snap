@@ -1,0 +1,7 @@
+---
+source: tests/cli_f0.rs
+expression: err
+---
+error[unknown-var]: command `local` references undefined variable `missing` (mazo.yaml: vars.missing)
+  help: define vars.missing in mazo.yaml
+1 error, 0 warnings (mazo.yaml)

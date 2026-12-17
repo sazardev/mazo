@@ -1,0 +1,38 @@
+id: postgres
+version: 1.0.0
+title: PostgreSQL
+category: database
+description: PostgreSQL schema, migrations, and query review rules.
+tags: [sql, psql, database]
+tools:
+  psql:
+    version: ">=15"
+    why: Inspect schema, run SQL, and verify migrations.
+    install:
+      mise: mise use -g postgres@latest
+      apt: sudo apt-get install -y postgresql-client
+      brew: brew install libpq && brew link --force libpq
+      dnf: sudo dnf install -y postgresql
+      pacman: sudo pacman -S --needed postgresql
+commands:
+  db-shell:
+    desc: Open a psql shell against DATABASE_URL.
+    run: psql "${DATABASE_URL:?DATABASE_URL is not set}"
+  db-tables:
+    desc: List tables in the search path.
+    run: psql "${DATABASE_URL:?DATABASE_URL is not set}" -c '\dt'
+  db-describe:
+    desc: List tables, views, and their columns.
+    run: psql "${DATABASE_URL:?DATABASE_URL is not set}" -c '\d'
+rules:
+  - "Treat applied migrations as immutable; change schema with a new migration."
+  - "Index every foreign key column used in joins."
+  - "Run EXPLAIN (ANALYZE, BUFFERS) on hot-path queries before merging changes."
+  - "Never concatenate user input into SQL; use parameterized queries."
+docs:
+  - id: migrations
+    summary: Migration workflow, naming, and safety.
+    file: docs/migrations.md
+  - id: query-review
+    summary: Indexing, EXPLAIN, and transaction rules.
+    file: docs/query-review.md

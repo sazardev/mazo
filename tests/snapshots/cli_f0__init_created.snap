@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+created mazo.yaml (2 packs). Next: mazo validate && mazo brief

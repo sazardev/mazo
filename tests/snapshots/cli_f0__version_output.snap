@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+mazo 0.1.0

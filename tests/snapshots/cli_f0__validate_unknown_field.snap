@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: err
+---
+error[schema]: mazo.yaml:3:1: unknown field `extra`, expected one of `version`, `stacks`, `vars`, `agent`, `commands`, `overrides`
+1 error, 0 warnings (mazo.yaml)

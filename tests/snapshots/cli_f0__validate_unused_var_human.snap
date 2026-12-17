@@ -1,0 +1,7 @@
+---
+source: tests/cli_f0.rs
+expression: stderr(&out)
+---
+warning[unused-var]: variable `spare` is defined but never used (mazo.yaml: vars.spare)
+  help: remove it or reference it as {{vars.spare}}
+0 errors, 1 warning (mazo.yaml)

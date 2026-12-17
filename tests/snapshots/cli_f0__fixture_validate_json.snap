@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: raw
+---
+{"ok":true,"project":"mazo.yaml","packs":["rust","postgres"],"issues":[]}

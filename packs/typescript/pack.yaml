@@ -1,0 +1,47 @@
+id: typescript
+version: 1.0.0
+title: TypeScript
+category: language
+description: Strict TypeScript, pnpm scripts, linting, and tests.
+tags: [node, pnpm, web]
+tools:
+  node:
+    version: ">=22"
+    why: Run TypeScript tooling and tests.
+    install:
+      mise: mise use -g node@latest
+      brew: brew install node@22
+  pnpm:
+    version: ">=9"
+    why: Install dependencies and run project scripts.
+    install:
+      mise: mise use -g pnpm@latest
+      npm: npm install -g pnpm@latest
+commands:
+  install:
+    desc: Install dependencies from the lockfile.
+    run: pnpm install --frozen-lockfile
+  typecheck:
+    desc: Type-check the project without emitting files.
+    run: pnpm exec tsc --noEmit
+  lint:
+    desc: Lint the project with ESLint.
+    run: pnpm exec eslint .
+  format:
+    desc: Check formatting with Prettier without rewriting files.
+    run: pnpm exec prettier --check .
+  test:
+    desc: Run the test suite once with Vitest.
+    run: pnpm exec vitest run
+rules:
+  - "Keep TypeScript strict; do not introduce any without a written reason."
+  - "Validate untrusted data at I/O boundaries instead of asserting types."
+  - "Use pnpm scripts and the lockfile; never edit pnpm-lock.yaml by hand."
+  - "Colocate unit tests next to the code as *.test.ts."
+docs:
+  - id: strict
+    summary: Strict compiler options and boundary validation.
+    file: docs/strict.md
+  - id: testing
+    summary: Vitest structure and async testing.
+    file: docs/testing.md

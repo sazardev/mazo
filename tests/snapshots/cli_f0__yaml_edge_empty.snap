@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: err
+---
+error[yaml-syntax]: mazo.yaml:1:1: unexpected end of input
+1 error, 0 warnings (mazo.yaml)

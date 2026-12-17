@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: stderr(&out)
+---
+error[unknown-pack]: pack `flutter` is not selected in this project
+  help: selected packs: rust, postgres

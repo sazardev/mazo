@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: "stderr(&mazo(dir.path(), &[\"init\", \"--stacks\", \"rust,nope\"]))"
+---
+error[unknown-pack]: pack `nope` is not one of the available packs
+  help: available packs: flutter, postgres, rust, typescript

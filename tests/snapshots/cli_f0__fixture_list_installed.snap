@@ -1,0 +1,7 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+id        version  category  description
+postgres  1.0.0    database  PostgreSQL schema, migrations, and query review rules.
+rust      1.0.0    language  Rust toolchain, cargo, lints, and tests.

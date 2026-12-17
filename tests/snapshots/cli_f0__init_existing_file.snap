@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: stderr(&out)
+---
+error[io]: mazo.yaml: file already exists
+  help: use --force to overwrite

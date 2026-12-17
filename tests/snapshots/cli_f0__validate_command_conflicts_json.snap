@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+{"ok":false,"project":"mazo.yaml","packs":["rust","typescript"],"issues":[{"severity":"error","code":"command-conflict","file":"mazo.yaml","path":"commands.lint","message":"command `lint` is defined by both pack `rust` and pack `typescript`","help":"add overrides.commands.lint or rename one of the commands"},{"severity":"error","code":"command-conflict","file":"mazo.yaml","path":"commands.test","message":"command `test` is defined by both pack `rust` and pack `typescript`","help":"add overrides.commands.test or rename one of the commands"}]}

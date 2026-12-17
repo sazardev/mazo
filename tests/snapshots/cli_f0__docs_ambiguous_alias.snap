@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: stderr(&out)
+---
+error[ambiguous-topic]: topic `testing` matches more than one pack
+  help: use one of: rust/testing, typescript/testing

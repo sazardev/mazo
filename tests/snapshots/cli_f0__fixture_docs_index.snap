@@ -1,0 +1,9 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+rust/errors            Error conventions and Result usage.
+rust/testing           Where tests live and how to run them.
+rust/layout            Workspace layout, lints, and release profile.
+postgres/migrations    Migration workflow, naming, and safety.
+postgres/query-review  Indexing, EXPLAIN, and transaction rules.

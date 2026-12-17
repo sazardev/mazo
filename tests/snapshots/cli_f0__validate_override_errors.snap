@@ -1,0 +1,9 @@
+---
+source: tests/cli_f0.rs
+expression: stderr(&out)
+---
+error[override-unknown]: override target command `nope` is not defined by any selected pack (mazo.yaml: overrides.commands.nope)
+  help: available commands: build, check, test, lint, fmt, fmt-write
+error[override-empty]: override for command `build` sets neither `run` nor `desc` (mazo.yaml: overrides.commands.build)
+  help: set `run`, `desc`, or both
+2 errors, 0 warnings (mazo.yaml)

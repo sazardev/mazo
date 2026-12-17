@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: stderr(&out)
+---
+error[unknown-topic]: no documentation topic `nope` in the selected packs
+  help: available topics: rust/errors, rust/testing, rust/layout, postgres/migrations, postgres/query-review

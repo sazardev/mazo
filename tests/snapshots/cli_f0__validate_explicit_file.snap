@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&before)
+---
+ok: proj/mazo.yaml (2 packs, 10 commands, 5 topics)

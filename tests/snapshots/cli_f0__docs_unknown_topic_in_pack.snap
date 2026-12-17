@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: stderr(&out)
+---
+error[unknown-topic]: topic `nope` not found in pack `rust`
+  help: available topics: rust/errors, rust/testing, rust/layout

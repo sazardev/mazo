@@ -1,0 +1,31 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+stack: rust, postgres
+tools: cargo (>=1.85), rustfmt, cargo-clippy, psql (>=15)
+commands:
+  build        Build the whole workspace, including tests and examples.  ->  cargo build --workspace --all-targets
+  check        Type-check the workspace without producing binaries.  ->  cargo check --workspace --all-targets
+  test         Run all workspace tests.  ->  cargo test --workspace
+  lint         Run Clippy on all targets with warnings as errors.  ->  cargo clippy --workspace --all-targets -- -D warnings
+  fmt          Check formatting without rewriting files.  ->  cargo fmt --all -- --check
+  fmt-write    Format the whole workspace in place.  ->  cargo fmt --all
+  db-shell     Open a psql shell against DATABASE_URL.  ->  psql "${DATABASE_URL:?DATABASE_URL is not set}"
+  db-tables    List tables in the search path.  ->  psql "${DATABASE_URL:?DATABASE_URL is not set}" -c '\dt'
+  db-describe  List tables, views, and their columns.  ->  psql "${DATABASE_URL:?DATABASE_URL is not set}" -c '\d'
+rules:
+  - Run checks in order: fmt, clippy with -D warnings, then tests.
+  - Use thiserror for library errors; do not use unwrap or expect in production code.
+  - Keep unit tests in the same file under #[cfg(test)].
+  - Pin the toolchain in rust-toolchain.toml and stay on edition 2024.
+  - Treat applied migrations as immutable; change schema with a new migration.
+  - Index every foreign key column used in joins.
+  - Run EXPLAIN (ANALYZE, BUFFERS) on hot-path queries before merging changes.
+  - Never concatenate user input into SQL; use parameterized queries.
+docs (mazo docs <pack>/<topic>):
+  rust/errors            Error conventions and Result usage.
+  rust/testing           Where tests live and how to run them.
+  rust/layout            Workspace layout, lints, and release profile.
+  postgres/migrations    Migration workflow, naming, and safety.
+  postgres/query-review  Indexing, EXPLAIN, and transaction rules.

@@ -1,0 +1,39 @@
+id: flutter
+version: 1.0.0
+title: Flutter
+category: mobile
+description: Flutter app conventions, analysis, and tests.
+tags: [dart, widgets, mobile]
+tools:
+  flutter:
+    version: ">=3.24"
+    why: Build, analyze, test, and run Flutter apps.
+    install:
+      fvm: fvm install stable
+      mise: mise use -g flutter@latest
+      brew: brew install --cask flutter
+commands:
+  pub-get:
+    desc: Resolve Dart and Flutter dependencies.
+    run: flutter pub get
+  analyze:
+    desc: Run the Dart analyzer on the project.
+    run: flutter analyze
+  test:
+    desc: Run all tests.
+    run: flutter test
+  format:
+    desc: Check Dart formatting without rewriting files.
+    run: dart format --output=none --set-exit-if-changed .
+rules:
+  - "Keep widgets small and extract them into widget classes, not helper methods."
+  - "Use const constructors wherever the compiler allows it."
+  - "Run flutter analyze and dart format in CI and before committing."
+  - "Do not put business logic, I/O, or navigation side effects in build methods."
+docs:
+  - id: testing
+    summary: Widget tests, keys, and pumping.
+    file: docs/testing.md
+  - id: layout
+    summary: Widget composition, state, and theming.
+    file: docs/layout.md

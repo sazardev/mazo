@@ -1,0 +1,25 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+postgres 1.0.0 · database · PostgreSQL
+PostgreSQL schema, migrations, and query review rules.
+tags: sql, psql, database
+
+tools (1):
+  psql  >=15  Inspect schema, run SQL, and verify migrations.
+
+commands (3):
+  db-shell     Open a psql shell against DATABASE_URL.
+  db-tables    List tables in the search path.
+  db-describe  List tables, views, and their columns.
+
+rules (4):
+  - Treat applied migrations as immutable; change schema with a new migration.
+  - Index every foreign key column used in joins.
+  - Run EXPLAIN (ANALYZE, BUFFERS) on hot-path queries before merging changes.
+  - Never concatenate user input into SQL; use parameterized queries.
+
+docs (2):
+  migrations    Migration workflow, naming, and safety.
+  query-review  Indexing, EXPLAIN, and transaction rules.

@@ -1,0 +1,31 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+rust 1.0.0 · language · Rust
+Rust toolchain, cargo, lints, and tests.
+tags: cargo, clippy, rustfmt
+
+tools (3):
+  cargo         >=1.85  Build, test, lint, and analyze Rust code.
+  rustfmt       -       Format Rust code and enforce style in CI.
+  cargo-clippy  -       Lint with Clippy using warnings as errors.
+
+commands (6):
+  build      Build the whole workspace, including tests and examples.
+  check      Type-check the workspace without producing binaries.
+  test       Run all workspace tests.
+  lint       Run Clippy on all targets with warnings as errors.
+  fmt        Check formatting without rewriting files.
+  fmt-write  Format the whole workspace in place.
+
+rules (4):
+  - Run checks in order: fmt, clippy with -D warnings, then tests.
+  - Use thiserror for library errors; do not use unwrap or expect in production code.
+  - Keep unit tests in the same file under #[cfg(test)].
+  - Pin the toolchain in rust-toolchain.toml and stay on edition 2024.
+
+docs (3):
+  errors   Error conventions and Result usage.
+  testing  Where tests live and how to run them.
+  layout   Workspace layout, lints, and release profile.

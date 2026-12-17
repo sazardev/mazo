@@ -1,0 +1,9 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+id          version  category  description
+flutter     1.0.0    mobile    Flutter app conventions, analysis, and tests.
+postgres    1.0.0    database  PostgreSQL schema, migrations, and query review rules.
+rust        1.0.0    language  Rust toolchain, cargo, lints, and tests.
+typescript  1.0.0    language  Strict TypeScript, pnpm scripts, linting, and tests.

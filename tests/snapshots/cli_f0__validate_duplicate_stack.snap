@@ -1,0 +1,7 @@
+---
+source: tests/cli_f0.rs
+expression: err
+---
+error[duplicate-stack]: pack `rust` is listed more than once (mazo.yaml: stacks[1])
+  help: remove the duplicate entry
+1 error, 0 warnings (mazo.yaml)

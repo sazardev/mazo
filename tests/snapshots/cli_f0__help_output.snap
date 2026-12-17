@@ -1,0 +1,21 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+Stack context and tools for coding agents.
+
+Usage: mazo [OPTIONS] <COMMAND>
+
+Commands:
+  init      Create a starter mazo.yaml
+  list      List available packs
+  show      Show a pack summary
+  brief     Print the minimal project context
+  docs      List documentation topics or print one topic
+  validate  Validate mazo.yaml and the selected packs
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+      --file <PATH>  Path to mazo.yaml (defaults to searching the current directory and its parents)
+  -h, --help         Print help
+  -V, --version      Print version

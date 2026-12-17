@@ -1,0 +1,6 @@
+---
+source: tests/cli_f0.rs
+expression: err
+---
+error[schema]: mazo.yaml:2:7: expected sequence start
+1 error, 0 warnings (mazo.yaml)

@@ -1,0 +1,18 @@
+version: 1
+stacks:
+  - rust
+  - postgres
+vars:
+  api_crate: api
+agent:
+  targets: [opencode, claude, codex]
+  budget: 120
+  lang: en
+commands:
+  dev:
+    desc: Run the API locally.
+    run: cargo run -p {{vars.api_crate}}
+overrides:
+  commands:
+    test:
+      desc: Run all workspace tests and doctests.

@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: raw
+---
+{"packs":[{"id":"flutter","version":"1.0.0","title":"Flutter","category":"mobile","description":"Flutter app conventions, analysis, and tests.","tags":["dart","widgets","mobile"]},{"id":"postgres","version":"1.0.0","title":"PostgreSQL","category":"database","description":"PostgreSQL schema, migrations, and query review rules.","tags":["sql","psql","database"]},{"id":"rust","version":"1.0.0","title":"Rust","category":"language","description":"Rust toolchain, cargo, lints, and tests.","tags":["cargo","clippy","rustfmt"]},{"id":"typescript","version":"1.0.0","title":"TypeScript","category":"language","description":"Strict TypeScript, pnpm scripts, linting, and tests.","tags":["node","pnpm","web"]}]}

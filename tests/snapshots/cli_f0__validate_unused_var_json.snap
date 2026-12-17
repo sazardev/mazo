@@ -1,0 +1,5 @@
+---
+source: tests/cli_f0.rs
+expression: stdout(&out)
+---
+{"ok":true,"project":"mazo.yaml","packs":["rust"],"issues":[{"severity":"warning","code":"unused-var","file":"mazo.yaml","path":"vars.spare","message":"variable `spare` is defined but never used","help":"remove it or reference it as {{vars.spare}}"}]}
